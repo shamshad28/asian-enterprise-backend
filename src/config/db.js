@@ -8,14 +8,20 @@ let memoryServer = null;
  * an in-memory MongoDB instance so the app can still be previewed and verified.
  */
 export async function connectDB({ allowMemoryFallback = true } = {}) {
+  const isDev = (process.env.NODE_ENV || 'development') === 'development';
   const uri = process.env.MONGO_URI || 'mongodb://127.0.0.1:27017/asian_enterprises';
 
+  if (!isDev && !process.env.MONGO_URI) {
+    throw new Error(
+      'MONGO_URI environment variable is missing in production. Add your MongoDB Atlas URI in Render Environment Variables.'
+    );
+  }
+
   try {
-    await mongoose.connect(uri, { serverSelectionTimeoutMS: 3000 });
+    await mongoose.connect(uri, { serverSelectionTimeoutMS: 5000 });
     console.log(`MongoDB connected: ${mongoose.connection.host}`);
     return { usingMemoryDB: false };
   } catch (err) {
-    const isDev = (process.env.NODE_ENV || 'development') === 'development';
     if (!allowMemoryFallback || !isDev) {
       throw err;
     }
