@@ -20,8 +20,8 @@ async function start() {
     }
 
     const app = createApp();
-    app.listen(PORT, () => {
-      console.log(`Asian Enterprises API listening on http://localhost:${PORT}`);
+    app.listen(PORT, '0.0.0.0', () => {
+      console.log(`Asian Enterprises API listening on http://0.0.0.0:${PORT}`);
     });
   } catch (err) {
     console.error('Failed to start server:', err);
