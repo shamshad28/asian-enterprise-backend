@@ -11,9 +11,9 @@ export async function connectDB({ allowMemoryFallback = true } = {}) {
   const isDev = (process.env.NODE_ENV || 'development') === 'development';
   const uri = process.env.MONGO_URI || 'mongodb://127.0.0.1:27017/asian_enterprises';
 
-  if (!isDev && !process.env.MONGO_URI) {
+  if (!isDev && (!process.env.MONGO_URI || /127\.0\.0\.1|localhost/i.test(process.env.MONGO_URI))) {
     throw new Error(
-      'MONGO_URI environment variable is missing in production. Add your MongoDB Atlas URI in Render Environment Variables.'
+      'Invalid production MONGO_URI: local 127.0.0.1/localhost is unreachable on Render. Set MONGO_URI to your MongoDB Atlas (mongodb+srv://...) connection string in Render Environment Variables.'
     );
   }
 
