@@ -13,7 +13,7 @@ export const SEED_PRODUCTS = [
     unit: 'bag',
     description:
       'High-strength Ordinary Portland Cement (43 Grade) suitable for plastering, brickwork, flooring, and general RCC construction. Fresh stock available for shop pickup and site delivery.',
-    image: '',
+    image: '/images/hero-cement.jpg',
     inStock: true,
     featured: true,
   },
@@ -26,7 +26,7 @@ export const SEED_PRODUCTS = [
     unit: 'bag',
     description:
       'Heavy-duty 53 Grade OPC cement engineered for structural columns, beams, slabs, and high-strength concrete mixes.',
-    image: '',
+    image: '/images/hero-cement.jpg',
     inStock: true,
     featured: false,
   },
@@ -39,7 +39,7 @@ export const SEED_PRODUCTS = [
     unit: 'bag',
     description:
       'Portland Pozzolana Cement with high workability, reduced cracking, and superior long-term durability against coastal humidity in Nallasopara and Vasai-Virar.',
-    image: '',
+    image: '/images/hero-cement.jpg',
     inStock: true,
     featured: true,
   },
@@ -52,7 +52,7 @@ export const SEED_PRODUCTS = [
     unit: 'bag',
     description:
       'Trusted 53 Grade OPC cement for fast setting and strong RCC slabs, foundations, and commercial building structures.',
-    image: '',
+    image: '/images/products/ultratech-cement.webp',
     inStock: true,
     featured: true,
   },
@@ -65,7 +65,7 @@ export const SEED_PRODUCTS = [
     unit: 'bag',
     description:
       'Consistent 43 Grade OPC cement ideal for masonry, mortar, plastering, and residential construction work.',
-    image: '',
+    image: '/images/products/ultratech-cement.webp',
     inStock: true,
     featured: false,
   },
@@ -78,7 +78,7 @@ export const SEED_PRODUCTS = [
     unit: 'bag',
     description:
       'Blended PPC cement designed for damp-resistant walls, foundations, and smooth plaster finishes.',
-    image: '',
+    image: '/images/products/ultratech-cement.webp',
     inStock: true,
     featured: false,
   },
@@ -91,7 +91,7 @@ export const SEED_PRODUCTS = [
     unit: 'bag',
     description:
       'High-early-strength ACC 53 Grade OPC cement suited for heavy RCC slabs, beams, and precast concrete work.',
-    image: '',
+    image: '/images/products/acc-cement.webp',
     inStock: true,
     featured: true,
   },
@@ -104,7 +104,7 @@ export const SEED_PRODUCTS = [
     unit: 'bag',
     description:
       'Reliable ACC 43 Grade OPC cement for brick masonry, internal/external plastering, and general repair work.',
-    image: '',
+    image: '/images/products/acc-cement.webp',
     inStock: true,
     featured: false,
   },
@@ -117,7 +117,7 @@ export const SEED_PRODUCTS = [
     unit: 'bag',
     description:
       'Fine-particle PPC cement offering dense concrete packing, smooth finish, and long-lasting structural protection.',
-    image: '',
+    image: '/images/products/acc-cement.webp',
     inStock: true,
     featured: false,
   },
@@ -130,7 +130,7 @@ export const SEED_PRODUCTS = [
     unit: 'brass',
     description:
       'Clean, natural river sand with balanced grain grading for RCC concreting, brickwork, and smooth wall plastering. Honest brass measurement guaranteed.',
-    image: '',
+    image: '/images/products/river-sand.jpg',
     inStock: true,
     featured: true,
   },
@@ -143,7 +143,7 @@ export const SEED_PRODUCTS = [
     unit: 'brass',
     description:
       'Low-silt, consistent Gujarat sand widely preferred by masons and contractors for plastering, tiling, and durable concrete mixes.',
-    image: '',
+    image: '/images/products/gujarat-sand.jpg',
     inStock: true,
     featured: true,
   },
@@ -156,7 +156,7 @@ export const SEED_PRODUCTS = [
     unit: 'brass',
     description:
       'Hard black basalt crushed aggregate (kapchi/grit) in 10mm and 20mm sizes for RCC slabs, columns, and road base work.',
-    image: '',
+    image: '/images/products/aggregate-grit.jpg',
     inStock: true,
     featured: false,
   },
@@ -169,7 +169,7 @@ export const SEED_PRODUCTS = [
     unit: 'piece',
     description:
       'Well-burnt solid red bricks and lightweight AAC blocks supplied directly to your site in full or partial loads.',
-    image: '',
+    image: '/images/products/bricks-blocks.jpg',
     inStock: true,
     featured: false,
   },
@@ -182,7 +182,7 @@ export const SEED_PRODUCTS = [
     unit: 'ton',
     description:
       'High-ductility TMT reinforcement steel bars (sariya) in standard diameters from 8mm to 25mm, supplied by exact weighbridge weight.',
-    image: '',
+    image: '/images/products/tmt-steel.jpg',
     inStock: true,
     featured: false,
   },
