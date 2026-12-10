@@ -200,7 +200,7 @@ export const SEED_TEAM = [
     name: 'Imran Khan',
     role: 'Partner / Site Supply',
     phone: '9867212124',
-    photo: '',
+    photo: '/images/imran-khan.jpg',
     order: 2,
   },
 ];

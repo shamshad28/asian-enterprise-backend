@@ -6,8 +6,8 @@
   "description": "Express & MongoDB backend for Asian Enterprises",
   "main": "src/server.js",
   "scripts": {
-    "start": "node src/server.js",
-    "dev": "nodemon src/server.js",
+    "dev": "node src/server.js",
+    "start": "nodemon src/server.js",
     "seed": "node src/seed.js",
     "test": "node --experimental-vm-modules node_modules/jest/bin/jest.js --runInBand"
   },
