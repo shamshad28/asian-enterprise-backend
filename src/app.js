@@ -24,13 +24,14 @@ export function createApp() {
 
   const allowedOrigins = (process.env.CLIENT_URL || 'http://localhost:5173')
     .split(',')
-    .map((o) => o.trim())
+    .map((o) => o.trim().replace(/\/+$/, ''))
     .filter(Boolean);
 
   app.use(
     cors({
       origin: (origin, callback) => {
-        if (!origin || allowedOrigins.includes(origin) || allowedOrigins.includes('*')) {
+        const cleanOrigin = origin ? origin.replace(/\/+$/, '') : '';
+        if (!origin || allowedOrigins.includes(cleanOrigin) || allowedOrigins.includes('*')) {
           return callback(null, true);
         }
         return callback(new Error('CORS policy blocked this origin'));
@@ -45,7 +46,15 @@ export function createApp() {
   // Serve uploaded images
   app.use('/uploads', express.static(uploadsDir));
 
-  // Health check
+  // Root & health check
+  app.get('/', (_req, res) => {
+    res.json({
+      status: 'ok',
+      service: 'Asian Enterprises API',
+      health: '/api/health',
+    });
+  });
+
   app.get('/api/health', (_req, res) => {
     res.json({
       status: 'ok',
