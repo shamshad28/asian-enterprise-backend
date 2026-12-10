@@ -10,19 +10,22 @@ let memoryServer = null;
 export async function connectDB({ allowMemoryFallback = true } = {}) {
   const isDev = (process.env.NODE_ENV || 'development') === 'development';
   const uri = process.env.MONGO_URI || 'mongodb://127.0.0.1:27017/asian_enterprises';
+  const isLocalUri = /127\.0\.0\.1|localhost/i.test(uri);
 
-  if (!isDev && (!process.env.MONGO_URI || /127\.0\.0\.1|localhost/i.test(process.env.MONGO_URI))) {
+  if (!isDev && (!process.env.MONGO_URI || isLocalUri)) {
     throw new Error(
       'Invalid production MONGO_URI: local 127.0.0.1/localhost is unreachable on Render. Set MONGO_URI to your MongoDB Atlas (mongodb+srv://...) connection string in Render Environment Variables.'
     );
   }
 
   try {
-    await mongoose.connect(uri, { serverSelectionTimeoutMS: 5000 });
+    await mongoose.connect(uri, {
+      serverSelectionTimeoutMS: isLocalUri ? 3000 : 15000,
+    });
     console.log(`MongoDB connected: ${mongoose.connection.host}`);
     return { usingMemoryDB: false };
   } catch (err) {
-    if (!allowMemoryFallback || !isDev) {
+    if (!allowMemoryFallback || !isDev || !isLocalUri) {
       throw err;
     }
 
