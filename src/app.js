@@ -10,6 +10,7 @@ import galleryRoutes from './routes/galleryRoutes.js';
 import testimonialRoutes from './routes/testimonialRoutes.js';
 import analyticsRoutes from './routes/analyticsRoutes.js';
 import { uploadsDir } from './middleware/upload.js';
+import UploadedMedia from './models/UploadedMedia.js';
 import { errorHandler, notFoundHandler } from './middleware/errorHandler.js';
 
 export function createApp() {
@@ -43,8 +44,21 @@ export function createApp() {
   app.use(express.json({ limit: '1mb' }));
   app.use(express.urlencoded({ extended: true }));
 
-  // Serve uploaded images
+  // Serve uploaded images (local disk fallback first, then MongoDB persistent media)
   app.use('/uploads', express.static(uploadsDir));
+  app.get('/uploads/:filename', async (req, res, next) => {
+    try {
+      const media = await UploadedMedia.findOne({ filename: req.params.filename });
+      if (!media) {
+        return res.status(404).json({ message: 'Image not found' });
+      }
+      res.set('Content-Type', media.mimeType || 'image/jpeg');
+      res.set('Cache-Control', 'public, max-age=31536000, immutable');
+      return res.send(media.data);
+    } catch (err) {
+      return next(err);
+    }
+  });
 
   // Root & health check
   app.get('/', (_req, res) => {

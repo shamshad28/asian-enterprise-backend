@@ -11,24 +11,19 @@ if (!fs.existsSync(uploadsDir)) {
   fs.mkdirSync(uploadsDir, { recursive: true });
 }
 
-const storage = multer.diskStorage({
-  destination: (_req, _file, cb) => cb(null, uploadsDir),
-  filename: (_req, file, cb) => {
-    const ext = path.extname(file.originalname).toLowerCase() || '.jpg';
-    const safeBase = path
-      .basename(file.originalname, ext)
-      .replace(/[^a-zA-Z0-9_-]/g, '-')
-      .slice(0, 40);
-    cb(null, `${Date.now()}-${safeBase}${ext}`);
-  },
-});
+// Memory storage so uploaded images persist in MongoDB across ephemeral hosts (e.g. Render)
+const storage = multer.memoryStorage();
+
+const ALLOWED_EXTS = new Set(['.jpg', '.jpeg', '.png', '.webp', '.gif', '.avif', '.heic', '.heif']);
 
 const fileFilter = (_req, file, cb) => {
-  const allowed = ['image/jpeg', 'image/png', 'image/webp', 'image/jpg'];
-  if (allowed.includes(file.mimetype)) {
+  const mime = String(file.mimetype || '').toLowerCase();
+  const ext = path.extname(file.originalname || '').toLowerCase();
+
+  if (mime.startsWith('image/') || ALLOWED_EXTS.has(ext)) {
     cb(null, true);
   } else {
-    const err = new Error('Only JPEG, PNG, and WebP images are allowed');
+    const err = new Error('Only image files (JPEG, PNG, WebP, GIF, AVIF) are allowed');
     err.statusCode = 400;
     cb(err, false);
   }
@@ -37,7 +32,7 @@ const fileFilter = (_req, file, cb) => {
 export const uploadImage = multer({
   storage,
   fileFilter,
-  limits: { fileSize: 5 * 1024 * 1024 },
+  limits: { fileSize: 10 * 1024 * 1024 }, // 10 MB max
 });
 
 export { uploadsDir };

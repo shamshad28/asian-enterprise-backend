@@ -105,4 +105,45 @@ describe('Enquiries & Admin Auth API', () => {
     expect(authRes.statusCode).toBe(200);
     expect(authRes.body.some((e) => e.name === 'Suresh Verma')).toBe(true);
   });
+
+  it('POST /api/upload and POST /api/gallery upload, serve, and save gallery photos', async () => {
+    const loginRes = await request(app).post('/api/auth/login').send({
+      email: 'admin@asianenterprises.test',
+      password: 'TestPassword@123',
+    });
+    const token = loginRes.body.token;
+
+    // 1x1 PNG buffer
+    const pngBuffer = Buffer.from(
+      'iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mNk+M9QDwADhgGAWjR9awAAAABJRU5ErkJggg==',
+      'base64'
+    );
+
+    const uploadRes = await request(app)
+      .post('/api/upload')
+      .set('Authorization', `Bearer ${token}`)
+      .attach('image', pngBuffer, { filename: 'site-photo.png', contentType: 'image/png' });
+
+    expect(uploadRes.statusCode).toBe(201);
+    expect(uploadRes.body.url).toMatch(/^\/uploads\/.+-site-photo\.png$/);
+
+    // Served persistently from MongoDB media collection
+    const fileRes = await request(app).get(uploadRes.body.url);
+    expect(fileRes.statusCode).toBe(200);
+    expect(fileRes.headers['content-type']).toMatch(/image\/png/);
+
+    // Save gallery item using returned upload URL
+    const galleryRes = await request(app)
+      .post('/api/gallery')
+      .set('Authorization', `Bearer ${token}`)
+      .send({
+        title: 'Nallasopara Site Delivery',
+        category: 'Delivered Sites',
+        location: 'Nallasopara (E)',
+        image: uploadRes.body.url,
+      });
+
+    expect(galleryRes.statusCode).toBe(201);
+    expect(galleryRes.body.image).toBe(uploadRes.body.url);
+  });
 });
