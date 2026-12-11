@@ -13,7 +13,7 @@ export const SEED_PRODUCTS = [
     unit: 'bag',
     description:
       'High-strength Ordinary Portland Cement (43 Grade) suitable for plastering, brickwork, flooring, and general RCC construction. Fresh stock available for shop pickup and site delivery.',
-    image: '/images/hero-cement.jpg',
+    image: '/images/products/ambuja-opc43.webp',
     inStock: true,
     featured: true,
   },
@@ -39,7 +39,7 @@ export const SEED_PRODUCTS = [
     unit: 'bag',
     description:
       'Portland Pozzolana Cement with high workability, reduced cracking, and superior long-term durability against coastal humidity in Nallasopara and Vasai-Virar.',
-    image: '/images/hero-cement.jpg',
+    image: '/images/products/ambuja-plus.jpg',
     inStock: true,
     featured: true,
   },
@@ -183,6 +183,45 @@ export const SEED_PRODUCTS = [
     description:
       'High-ductility TMT reinforcement steel bars (sariya) in standard diameters from 8mm to 25mm, supplied by exact weighbridge weight.',
     image: '/images/products/tmt-steel.jpg',
+    inStock: true,
+    featured: false,
+  },
+  {
+    name: 'MS Structural Steel I-Beams',
+    slug: 'ms-structural-steel-i-beams',
+    category: 'Steel',
+    brand: 'Asian Enterprises',
+    grade: 'ISMB / Heavy Structural',
+    unit: 'ton',
+    description:
+      'Mild steel structural I-beams and girders for industrial sheds, columns, mezzanine floors, and heavy framing, supplied by exact weighbridge weight.',
+    image: '/images/products/steel-beams.jpg',
+    inStock: true,
+    featured: false,
+  },
+  {
+    name: 'Charminar Fibre Cement Roofing Sheets',
+    slug: 'charminar-fibre-cement-roofing-sheets',
+    category: 'Other',
+    brand: 'Charminar',
+    grade: '6mm Corrugated (IS 459)',
+    unit: 'piece',
+    description:
+      'Durable 6mm corrugated fibre cement roofing sheets (patra) for sheds, godowns, workshops, and residential roofing.',
+    image: '/images/products/cement-sheets.webp',
+    inStock: true,
+    featured: false,
+  },
+  {
+    name: 'Kota Stone & Flooring Slabs',
+    slug: 'kota-stone-flooring-slabs',
+    category: 'Other',
+    brand: 'Asian Enterprises',
+    grade: 'Natural Stone / Slabs',
+    unit: 'piece',
+    description:
+      'Durable natural Kota stone, Shahabad slabs, and granite flooring pieces for kitchens, staircases, passages, and commercial flooring.',
+    image: '/images/products/kota-stone.webp',
     inStock: true,
     featured: false,
   },
