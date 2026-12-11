@@ -28,11 +28,19 @@ export function createApp() {
     .map((o) => o.trim().replace(/\/+$/, ''))
     .filter(Boolean);
 
+  const isProduction = process.env.NODE_ENV === 'production';
+  const localhostOriginRegex = /^https?:\/\/(localhost|127\.0\.0\.1)(:\d+)?$/i;
+
   app.use(
     cors({
       origin: (origin, callback) => {
         const cleanOrigin = origin ? origin.replace(/\/+$/, '') : '';
-        if (!origin || allowedOrigins.includes(cleanOrigin) || allowedOrigins.includes('*')) {
+        if (
+          !origin ||
+          allowedOrigins.includes(cleanOrigin) ||
+          allowedOrigins.includes('*') ||
+          (!isProduction && localhostOriginRegex.test(cleanOrigin))
+        ) {
           return callback(null, true);
         }
         return callback(new Error('CORS policy blocked this origin'));
