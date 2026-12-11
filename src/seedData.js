@@ -13,6 +13,7 @@ export const SEED_PRODUCTS = [
     unit: 'bag',
     description:
       'High-strength Ordinary Portland Cement (43 Grade) suitable for plastering, brickwork, flooring, and general RCC construction. Fresh stock available for shop pickup and site delivery.',
+    image: '/images/hero-cement.jpg',
     image: '/images/products/ambuja-opc43.webp',
     inStock: true,
     featured: true,
