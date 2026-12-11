@@ -36,7 +36,7 @@ router.get('/', async (req, res, next) => {
       filter.$or = [{ name: rx }, { brand: rx }, { grade: rx }, { description: rx }, { category: rx }];
     }
 
-    const products = await Product.find(filter).sort({ featured: -1, category: 1, name: 1 });
+    const products = await Product.find(filter).sort({ featured: -1, sortOrder: 1, category: 1, name: 1 });
     res.json(products);
   } catch (err) {
     next(err);
@@ -70,6 +70,9 @@ router.post('/', requireAdmin, async (req, res, next) => {
       image: req.body.image || '',
       inStock: req.body.inStock !== undefined ? Boolean(req.body.inStock) : true,
       featured: req.body.featured !== undefined ? Boolean(req.body.featured) : false,
+      ...(Number.isFinite(Number(req.body.sortOrder))
+        ? { sortOrder: Number(req.body.sortOrder) }
+        : {}),
     };
 
     const created = await Product.create(payload);

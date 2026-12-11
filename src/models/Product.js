@@ -57,6 +57,10 @@ const productSchema = new mongoose.Schema(
       type: Boolean,
       default: false,
     },
+    sortOrder: {
+      type: Number,
+      default: 100,
+    },
   },
   {
     timestamps: true,

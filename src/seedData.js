@@ -13,23 +13,10 @@ export const SEED_PRODUCTS = [
     unit: 'bag',
     description:
       'High-strength Ordinary Portland Cement (43 Grade) suitable for plastering, brickwork, flooring, and general RCC construction. Fresh stock available for shop pickup and site delivery.',
-    image: '/images/hero-cement.jpg',
     image: '/images/products/ambuja-opc43.webp',
     inStock: true,
     featured: true,
-  },
-  {
-    name: 'Ambuja Cement OPC 53',
-    slug: 'ambuja-cement-opc-53',
-    category: 'Cement',
-    brand: 'Ambuja',
-    grade: 'OPC 53',
-    unit: 'bag',
-    description:
-      'Heavy-duty 53 Grade OPC cement engineered for structural columns, beams, slabs, and high-strength concrete mixes.',
-    image: '/images/hero-cement.jpg',
-    inStock: true,
-    featured: false,
+    sortOrder: 1,
   },
   {
     name: 'Ambuja Plus / PPC Cement',
@@ -43,6 +30,7 @@ export const SEED_PRODUCTS = [
     image: '/images/products/ambuja-plus.jpg',
     inStock: true,
     featured: true,
+    sortOrder: 2,
   },
   {
     name: 'UltraTech Cement OPC 53',
@@ -56,71 +44,7 @@ export const SEED_PRODUCTS = [
     image: '/images/products/ultratech-cement.webp',
     inStock: true,
     featured: true,
-  },
-  {
-    name: 'UltraTech Cement OPC 43',
-    slug: 'ultratech-cement-opc-43',
-    category: 'Cement',
-    brand: 'UltraTech',
-    grade: 'OPC 43',
-    unit: 'bag',
-    description:
-      'Consistent 43 Grade OPC cement ideal for masonry, mortar, plastering, and residential construction work.',
-    image: '/images/products/ultratech-cement.webp',
-    inStock: true,
-    featured: false,
-  },
-  {
-    name: 'UltraTech Weather Plus / PPC',
-    slug: 'ultratech-cement-ppc',
-    category: 'Cement',
-    brand: 'UltraTech',
-    grade: 'PPC',
-    unit: 'bag',
-    description:
-      'Blended PPC cement designed for damp-resistant walls, foundations, and smooth plaster finishes.',
-    image: '/images/products/ultratech-cement.webp',
-    inStock: true,
-    featured: false,
-  },
-  {
-    name: 'ACC Cement OPC 53',
-    slug: 'acc-cement-opc-53',
-    category: 'Cement',
-    brand: 'ACC',
-    grade: 'OPC 53',
-    unit: 'bag',
-    description:
-      'High-early-strength ACC 53 Grade OPC cement suited for heavy RCC slabs, beams, and precast concrete work.',
-    image: '/images/products/acc-cement.webp',
-    inStock: true,
-    featured: true,
-  },
-  {
-    name: 'ACC Cement OPC 43',
-    slug: 'acc-cement-opc-43',
-    category: 'Cement',
-    brand: 'ACC',
-    grade: 'OPC 43',
-    unit: 'bag',
-    description:
-      'Reliable ACC 43 Grade OPC cement for brick masonry, internal/external plastering, and general repair work.',
-    image: '/images/products/acc-cement.webp',
-    inStock: true,
-    featured: false,
-  },
-  {
-    name: 'ACC Suraksha / PPC Cement',
-    slug: 'acc-cement-ppc',
-    category: 'Cement',
-    brand: 'ACC',
-    grade: 'PPC',
-    unit: 'bag',
-    description:
-      'Fine-particle PPC cement offering dense concrete packing, smooth finish, and long-lasting structural protection.',
-    image: '/images/products/acc-cement.webp',
-    inStock: true,
-    featured: false,
+    sortOrder: 3,
   },
   {
     name: 'Natural River Sand',
@@ -134,6 +58,21 @@ export const SEED_PRODUCTS = [
     image: '/images/products/river-sand.jpg',
     inStock: true,
     featured: true,
+    sortOrder: 4,
+  },
+  {
+    name: 'ACC Cement OPC 53',
+    slug: 'acc-cement-opc-53',
+    category: 'Cement',
+    brand: 'ACC',
+    grade: 'OPC 53',
+    unit: 'bag',
+    description:
+      'High-early-strength ACC 53 Grade OPC cement suited for heavy RCC slabs, beams, and precast concrete work.',
+    image: '/images/products/acc-cement.webp',
+    inStock: true,
+    featured: true,
+    sortOrder: 5,
   },
   {
     name: 'Gujarat Sand',
@@ -147,6 +86,7 @@ export const SEED_PRODUCTS = [
     image: '/images/products/gujarat-sand.jpg',
     inStock: true,
     featured: true,
+    sortOrder: 6,
   },
   {
     name: 'Crushed Stone Aggregate (10mm / 20mm Grit)',
@@ -160,6 +100,7 @@ export const SEED_PRODUCTS = [
     image: '/images/products/aggregate-grit.jpg',
     inStock: true,
     featured: false,
+    sortOrder: 7,
   },
   {
     name: 'Red Clay Bricks & AAC Blocks',
@@ -173,6 +114,7 @@ export const SEED_PRODUCTS = [
     image: '/images/products/bricks-blocks.jpg',
     inStock: true,
     featured: false,
+    sortOrder: 8,
   },
   {
     name: 'Fe-500D / Fe-550D TMT Steel Bars',
@@ -186,6 +128,7 @@ export const SEED_PRODUCTS = [
     image: '/images/products/tmt-steel.jpg',
     inStock: true,
     featured: false,
+    sortOrder: 9,
   },
   {
     name: 'MS Structural Steel I-Beams',
@@ -199,6 +142,7 @@ export const SEED_PRODUCTS = [
     image: '/images/products/steel-beams.jpg',
     inStock: true,
     featured: false,
+    sortOrder: 10,
   },
   {
     name: 'Charminar Fibre Cement Roofing Sheets',
@@ -212,6 +156,7 @@ export const SEED_PRODUCTS = [
     image: '/images/products/cement-sheets.webp',
     inStock: true,
     featured: false,
+    sortOrder: 11,
   },
   {
     name: 'Kota Stone & Flooring Slabs',
@@ -225,6 +170,7 @@ export const SEED_PRODUCTS = [
     image: '/images/products/kota-stone.webp',
     inStock: true,
     featured: false,
+    sortOrder: 12,
   },
 ];
 
@@ -245,6 +191,14 @@ export const SEED_TEAM = [
   },
 ];
 
+const DEPRECATED_SEED_SLUGS = [
+  'ambuja-cement-opc-53',
+  'ultratech-cement-opc-43',
+  'ultratech-cement-ppc',
+  'acc-cement-opc-43',
+  'acc-cement-ppc',
+];
+
 /**
  * Seeds products, team members, and the default admin user idempotently.
  */
@@ -252,6 +206,8 @@ export async function runSeed({ silent = false } = {}) {
   const log = (...args) => {
     if (!silent) console.log(...args);
   };
+
+  await Product.deleteMany({ slug: { $in: DEPRECATED_SEED_SLUGS } });
 
   for (const item of SEED_PRODUCTS) {
     await Product.findOneAndUpdate({ slug: item.slug }, item, {
